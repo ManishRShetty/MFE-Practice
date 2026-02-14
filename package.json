@@ -1,0 +1,30 @@
+{
+  "name": "mmt-mfe",
+  "version": "1.0.0",
+  "description": "",
+  "workspaces": [
+    "shell-app",
+    "flight-app",
+    "trains-app"
+  ],
+  "scripts": {
+    "dev:flight-app": "cd flight-app && npm run dev",
+    "dev:trains-app": "cd trains-app && npm run dev",
+    "dev:shell-app": "cd shell-app && npm run dev",
+    "dev": "npm run build && concurrently \"npm run preview:flight-app\" \"npm run preview:trains-app\" \"npm run preview:shell-app\"",
+    "build:flight-app": "cd flight-app && npm run build",
+    "build:trains-app": "cd trains-app && npm run build",
+    "build:shell-app": "cd shell-app && npm run build",
+    "build": "concurrently \"npm run build:flight-app\" \"npm run build:trains-app\" \"npm run build:shell-app\"",
+    "preview:flight-app": "cd flight-app && npm run preview",
+    "preview:trains-app": "cd trains-app && npm run preview",
+    "preview:shell-app": "cd shell-app && npm run preview",
+    "preview": "npm run build && concurrently \"npm run preview:flight-app\" \"npm run preview:trains-app\" \"npm run preview:shell-app\"",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "concurrently": "^9.2.1"
+  }
+}
